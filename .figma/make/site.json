@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Manage shop sales, stock, customer credit, payments, and daily accounts in one simple app designed for small shop owners in Pakistan and South Asia.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
