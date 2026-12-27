@@ -1,9 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-blue-soft: var(--blue-soft);
+  --color-blue-ink: var(--blue-ink);
+  --color-purple-soft: var(--purple-soft);
+  --color-purple-ink: var(--purple-ink);
+  --color-orange-soft: var(--orange-soft);
+  --color-orange-ink: var(--orange-ink);
+}
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-family: Manrope, 'Segoe UI', sans-serif;
+    --canvas: #f5f8f7; --panel: #fff; --line: #e1eae6; --ink: #152b25; --muted: #4d645c; --soft: #f0f5f3;
+    --brand: #087557; --brand-soft: #e2f6ed; --danger: #ab303d; --danger-soft: #fcebef;
+    --blue-soft: #e8f1ff; --blue-ink: #225ca5; --purple-soft: #f0eaff; --purple-ink: #6642a6; --orange-soft: #fff1df; --orange-ink: #9c4c0c;
+    background: var(--canvas); color: var(--ink);
+  }
+  html[lang='ur'] { font-family: 'Noto Sans Arabic', Tahoma, sans-serif; }
+  html[data-large='true'] { font-size: 18px; }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+    --canvas: #101a17; --panel: #172521; --line: #30443d; --ink: #ebf7f1; --muted: #adc3b9; --soft: #22352d;
+    --brand: #7de5b7; --brand-soft: #203e33; --danger: #ffacb5; --danger-soft: #422832;
+    --blue-soft: #20334c; --blue-ink: #a3c9ff; --purple-soft: #312749; --purple-ink: #d4baff; --orange-soft: #422d21; --orange-ink: #ffc188;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {

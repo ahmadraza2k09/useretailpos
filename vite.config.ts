@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
 
 import siteConfiguration from './.figma/make/site.json'
 
@@ -30,6 +31,17 @@ react(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
       figmaLinkedPackageSourcemaps(),
+      {
+        name: 'shopkeeper-offline',
+        apply: 'build',
+        enforce: 'post',
+        generateBundle(_, bundle) {
+          const assets = [...new Set(['index.html', 'manifest.webmanifest', 'shop-icon-192.png', 'shop-icon-512.png', ...Object.keys(bundle).filter(name => !name.endsWith('.map'))])]
+          const worker = fs.readFileSync('src/worker.js', 'utf8')
+          const version = createHash('sha256').update(worker + JSON.stringify(assets)).digest('hex').slice(0, 16)
+          this.emitFile({ type: 'asset', fileName: 'sw.js', source: `const VERSION=${JSON.stringify(version)}; const ASSETS=${JSON.stringify(assets)};\n${worker}` })
+        },
+      },
     ],
     resolve: {
       alias: {
